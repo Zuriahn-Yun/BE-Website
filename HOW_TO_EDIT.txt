@@ -1,7 +1,20 @@
 BE-WEBSITE — EDITING GUIDE
 ==========================
-File: index.html  (the entire site is in this one file)
-Photos folder: photos/  (put your image files here)
+Files:
+  index.html   — the home page (all sections + JavaScript)
+  shop.html    — the Shop page (currently "Coming soon")
+  style.css    — all shared styles/colors for both pages
+  photos/      — hero, event-card and feature images
+  photos/gallery/ — photos shown in the Gallery section
+
+ADD A GALLERY PHOTO: put the file in photos/gallery/, then in index.html
+search for 'class="gallery-grid"' and copy one <figure> line, changing the
+file name, alt text and caption.
+
+OPEN THE SHOP: in shop.html, replace the <section class="shop-soon"> block
+with product cards and Stripe Payment Link buttons.
+
+NOTE: the "--pink:" color and other design tokens now live in style.css.
 
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

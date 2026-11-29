@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--
+  SHOP PAGE — "coming soon" placeholder.
+  When the shop is ready: replace the .shop-soon section below with product
+  cards and Stripe Payment Link buttons (see the launch-plan doc).
+  Styles are shared with index.html in style.css; page-only styles are below.
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Shop — BE Entertainment</title>
+<meta name="description" content="The BE Entertainment shop is coming soon. Follow @be.enterta1nment for drops." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .shop-soon { min-height: calc(100vh - 140px); display: flex; align-items: center; padding: 120px 0 80px; }
+  .shop-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .shop-copy h1 {
+    font-family: Fraunces, serif; font-style: italic; font-weight: 700;
+    font-size: clamp(56px, 9vw, 112px); line-height: .95; letter-spacing: -0.02em;
+    margin: 18px 0 22px; color: var(--ink);
+  }
+  .shop-copy h1 em { font-style: normal; color: var(--pink); }
+  .shop-copy p { color: var(--ink-2); font-size: 17px; line-height: 1.6; max-width: 460px; margin: 0 0 32px; }
+  .shop-copy .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .shop-copy a.pill { text-decoration: none; }
+  .shop-note {
+    margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line-2);
+    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--ink-3);
+  }
+  .shop-stack { position: relative; height: 520px; }
+  .shop-pol {
+    position: absolute; width: 58%; background: #f4f2ef; padding: 12px 12px 46px;
+    box-shadow: 0 30px 60px -20px var(--shadow), 0 6px 20px -6px var(--shadow);
+  }
+  .shop-pol img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+  .shop-pol span {
+    position: absolute; left: 0; right: 0; bottom: 14px; text-align: center;
+    font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: .18em;
+    text-transform: uppercase; color: #333;
+  }
+  .shop-pol.p1 { left: 0;   top: 40px;  transform: rotate(-7deg); }
+  .shop-pol.p2 { right: 0;  top: 0;     transform: rotate(5deg);  z-index: 2; }
+  .shop-pol.p3 { left: 20%; top: 210px; transform: rotate(-2deg); z-index: 3; }
+  .soon-tag {
+    position: absolute; z-index: 4; right: 6%; bottom: 30px; transform: rotate(-6deg);
+    background: var(--pink); color: #0a0a0a; padding: 10px 18px; border-radius: 999px;
+    font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 12px; letter-spacing: .2em;
+    box-shadow: 0 12px 40px -8px rgba(255,61,139,.7);
+  }
+  @media (max-width: 900px) {
+    .shop-grid { grid-template-columns: 1fr; gap: 48px; }
+    .shop-stack { height: 420px; max-width: 460px; width: 100%; margin: 0 auto; }
+  }
+  @media (max-width: 600px) {
+    .shop-soon { padding: 100px 0 60px; }
+    .shop-stack { height: 380px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="index.html" style="text-decoration:none;color:inherit">
+    <span class="dot" aria-hidden="true"></span>
+    <span>BE ENTERTAINMENT</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="index.html#hero"      class="nav-link">Home</a>
+    <a href="index.html#events"    class="nav-link">Events</a>
+    <a href="index.html#gallery"   class="nav-link">Gallery</a>
+    <a href="index.html#watch"     class="nav-link">Watch</a>
+    <a href="shop.html"            class="nav-link active">Shop</a>
+    <a href="index.html#inquiries" class="nav-link">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button class="theme-btn" id="theme-btn" aria-label="Toggle theme" title="Toggle light/dark">
+      <span id="theme-icon">☽</span>
+    </button>
+    <a class="pill" href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener" style="text-decoration:none">Follow</a>
+  </div>
+</nav>
+
+<main>
+  <section class="shop-soon">
+    <div class="wrap shop-grid">
+      <div class="shop-copy">
+        <span class="eyebrow">Shop</span>
+        <!-- EDIT: headline -->
+        <h1>Coming <em>soon.</em></h1>
+        <!-- EDIT: body text -->
+        <p>The BE shop is on the way. Follow us on Instagram to be the first to know when it opens.</p>
+        <div class="row">
+          <a class="pill" href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener">Follow for updates</a>
+          <a class="pill ghost" href="index.html">Back to home</a>
+        </div>
+        <div class="shop-note">BE Entertainment · Bellingham, WA</div>
+      </div>
+
+      <div class="shop-stack" aria-hidden="true">
+        <div class="shop-pol p1"><img src="photos/gallery/aux-wars-2.jpg" alt=""><span>Aux Wars</span></div>
+        <div class="shop-pol p2"><img src="photos/gallery/sub-zero-2.jpg" alt=""><span>Sub-Zero</span></div>
+        <div class="shop-pol p3"><img src="photos/gallery/on-the-floor-3.jpg" alt=""><span>On The Floor</span></div>
+        <div class="soon-tag">COMING SOON</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <span>BE ENTERTAINMENT</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linktr.ee/be_entertainment" target="_blank" rel="noopener">Linktree</a>
+      <a href="https://youtu.be/xBo6Tfl5q3g" target="_blank" rel="noopener">YouTube</a>
+      <a href="index.html">Home</a>
+      <a href="index.html#inquiries">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Theme toggle — same storage key as index.html so the choice carries across pages */
+(function () {
+  var html = document.documentElement, icon = document.getElementById('theme-icon'), KEY = 'lorem-ent-theme';
+  function sys() { return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; }
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function apply(t) {
+    html.setAttribute('data-theme', t);
+    if (icon) icon.textContent = t === 'dark' ? '☽' : '☀';
+    try { localStorage.setItem(KEY, t); } catch (e) {}
+  }
+  apply(get() || sys());
+  document.getElementById('theme-btn').addEventListener('click', function () {
+    apply(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
