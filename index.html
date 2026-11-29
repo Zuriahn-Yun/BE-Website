@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <!--
   ╔══════════════════════════════════════════════════════════════╗
-  ║  LOREM ENT. — Editorial Zine Website                        ║
+  ║  BE ENTERTAINMENT — Website                                ║
   ║  Single-file: all CSS in <style>, all JS in <script>        ║
   ║                                                              ║
   ║  HOW TO EDIT THIS FILE                                       ║
@@ -377,7 +377,7 @@ section { position: relative; z-index: 2; }
 }
 .corner-tag::before {
   /* EDIT: issue label shown above the dashed box */
-  content: "VOL.04 / 2026";
+  content: "BHAM / 2026";
   position: absolute;
   left: 0;
   top: -22px;
@@ -1017,6 +1017,14 @@ footer {
   /* Inquiries: 1-col on phone */
   .inq-grid { grid-template-columns: 1fr; }
 }
+
+/* ── Watch / video section ─────────────────────────────────── */
+.media { padding: 100px 0; }
+.media-grid { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 32px; }
+.media .video { margin: 0; }
+.video-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; box-shadow: 0 20px 50px -20px rgba(0,0,0,0.5); }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media figcaption { margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--pink); }
 </style>
 </head>
 <body>
@@ -1036,18 +1044,18 @@ footer {
   <div class="brand">
     <span class="dot" aria-hidden="true"></span>
     <!-- EDIT: site name displayed in the top-left -->
-    <span contenteditable="true" data-persist="brand-name">BE ENTERTAINMENT</span>
+    <span data-persist="brand-name">BE ENTERTAINMENT</span>
   </div>
 
   <!-- Center navigation links -->
   <!-- data-section must match the id="" of the corresponding <section> below -->
   <nav class="nav-links" aria-label="Primary navigation">
     <!-- EDIT: change href to #section-id and text to your section name -->
-    <a href="#hero"      class="nav-link active" data-section="hero">Zine</a>
-    <a href="#events"    class="nav-link"         data-section="events">Eventum</a>
-    <a href="#feature"   class="nav-link"         data-section="feature">Sonus</a>
-    <a href="#submit"    class="nav-link"         data-section="submit">Archivum</a>
-    <a href="#inquiries" class="nav-link"         data-section="inquiries">Inquiries</a>
+    <a href="#hero"      class="nav-link active" data-section="hero">Home</a>
+    <a href="#events"    class="nav-link"         data-section="events">Events</a>
+    <a href="#watch"     class="nav-link"         data-section="watch">Watch</a>
+    <a href="#feature"   class="nav-link"         data-section="feature">Photos</a>
+    <a href="#inquiries" class="nav-link"         data-section="inquiries">Contact</a>
   </nav>
 
   <!-- Right side buttons -->
@@ -1057,7 +1065,7 @@ footer {
       <span id="theme-icon">☽</span>
     </button>
     <!-- EDIT: subscribe button label -->
-    <button class="pill">Subscribe</button>
+    <a class="pill" href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener" style="text-decoration:none">Follow</a>
   </div>
 </nav>
 
@@ -1096,7 +1104,7 @@ footer {
           <img src="photos/hero-crowd.jpg" alt="Crowd facing the stage at a BE Entertainment show" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
         </div>
         <!-- EDIT: caption below the polaroid photo -->
-        <div class="caption" contenteditable="true" data-persist="pol-1-caption">The Blueroom · 11.07</div>
+        <div class="caption" data-persist="pol-1-caption">The Blueroom · 11.07</div>
       </div>
 
       <!-- ── Polaroid 2 (center, slightly elevated) ────────── -->
@@ -1106,7 +1114,7 @@ footer {
           <img src="photos/hero-portrait.jpg" alt="Portrait from the Melted Snow video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
         </div>
         <!-- EDIT: caption below the polaroid photo -->
-        <div class="caption" contenteditable="true" data-persist="pol-2-caption">Melted Snow</div>
+        <div class="caption" data-persist="pol-2-caption">Melted Snow</div>
       </div>
 
       <!-- ── Polaroid 3 (right) ─────────────────────────────── -->
@@ -1116,7 +1124,7 @@ footer {
           <img src="photos/hero-dj.jpg" alt="DJ and crowd at a BE Entertainment night" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
         </div>
         <!-- EDIT: caption below the polaroid photo -->
-        <div class="caption" contenteditable="true" data-persist="pol-3-caption">Bham in its prime</div>
+        <div class="caption" data-persist="pol-3-caption">Bham in its prime</div>
       </div>
 
     </div><!-- /hero-stage -->
@@ -1124,11 +1132,11 @@ footer {
     <!-- Hero headline block -->
     <div class="hero-caption">
       <!-- EDIT: small pink label above the headline -->
-      <div class="label" contenteditable="true" data-persist="hero-label">Bellingham nightlife</div>
+      <div class="label" data-persist="hero-label">Bellingham nightlife</div>
       <!-- EDIT: main hero headline (italic serif) -->
-      <div class="title" contenteditable="true" data-persist="hero-title">A community that strives to BE in the moment</div>
+      <div class="title" data-persist="hero-title">A community that strives to BE in the moment</div>
       <!-- EDIT: hero body copy -->
-      <div class="sub" contenteditable="true" data-persist="hero-sub">Club nights, DJ sets and parties at The Blueroom and around Bellingham.</div>
+      <div class="sub" data-persist="hero-sub">Club nights, DJ sets and parties at The Blueroom and around Bellingham.</div>
     </div>
 
 
@@ -1157,12 +1165,12 @@ footer {
     <div class="section-head">
       <div>
         <!-- EDIT: small tag above the heading -->
-        <span class="eyebrow" contenteditable="true" data-persist="events-eyebrow">Dispatches</span>
+        <span class="eyebrow" data-persist="events-eyebrow">Dispatches</span>
         <!-- EDIT: section heading -->
-        <h2 class="section-title" contenteditable="true" data-persist="events-title">Recent events</h2>
+        <h2 class="section-title" data-persist="events-title">Recent events</h2>
       </div>
       <!-- EDIT: "View all" link href -->
-      <a class="see-all" href="#">View all archive</a>
+      <a class="see-all" href="https://linktr.ee/be_entertainment" target="_blank" rel="noopener">All photo galleries</a>
     </div>
 
     <!-- Card grid -->
@@ -1180,15 +1188,15 @@ footer {
           -->
           <img src="photos/event-on-the-floor.jpg" alt="On The Floor poster, Nov 7 at The Blueroom" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
           <!-- EDIT: badge text overlaid on the photo -->
-          <span class="badge" contenteditable="true" data-persist="card-1-badge">Nov 7 · The Blueroom</span>
+          <span class="badge" data-persist="card-1-badge">Nov 7 · The Blueroom</span>
         </div>
         <div class="meta">
           <!-- EDIT: card title -->
-          <h3 contenteditable="true" data-persist="card-1-title">On The Floor</h3>
+          <h3 data-persist="card-1-title">On The Floor</h3>
           <!-- EDIT: card body text -->
-          <p  contenteditable="true" data-persist="card-1-body">BE Entertainment x Bellingham Bassline. Four DJs — rap, pop, Jersey, house and bass — plus a photo booth. Y2K dress code, doors at 8.</p>
+          <p  data-persist="card-1-body">BE Entertainment x Bellingham Bassline. Four DJs — rap, pop, Jersey, house and bass — plus a photo booth. Y2K dress code, doors at 8.</p>
           <!-- EDIT: CTA link label and href -->
-          <a class="more" href="#" contenteditable="true" data-persist="card-1-cta">Read field report</a>
+          <a class="more" target="_blank" rel="noopener" href="https://drive.google.com/drive/folders/1a3uWOP5cytULzn-oVDHSdTUQkMNkJ7Nt?usp=sharing" data-persist="card-1-cta">See the photos</a>
         </div>
       </article>
 
@@ -1196,12 +1204,12 @@ footer {
       <article class="card reveal reveal-delay-1">
         <div class="img">
           <img src="photos/event-dia-de-los-muertos.jpg" alt="Dia de los Muertos Halloween Party poster, Oct 31" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-          <span class="badge" contenteditable="true" data-persist="card-2-badge">Oct 31 · The Blueroom</span>
+          <span class="badge" data-persist="card-2-badge">Oct 31 · The Blueroom</span>
         </div>
         <div class="meta">
-          <h3 contenteditable="true" data-persist="card-2-title">Dia de los Muertos Halloween Party</h3>
-          <p  contenteditable="true" data-persist="card-2-body">BE Entertainment x Bham Ritmo with DJ Sharisse Maven. Latin, pop, house and bass, with a costume contest and prizes.</p>
-          <a class="more" href="#" contenteditable="true" data-persist="card-2-cta">Read interview</a>
+          <h3 data-persist="card-2-title">Dia de los Muertos Halloween Party</h3>
+          <p  data-persist="card-2-body">BE Entertainment x Bham Ritmo with DJ Sharisse Maven. Latin, pop, house and bass, with a costume contest and prizes.</p>
+          <a class="more" target="_blank" rel="noopener" href="https://www.instagram.com/be.enterta1nment/" data-persist="card-2-cta">Follow for updates</a>
         </div>
       </article>
 
@@ -1209,12 +1217,12 @@ footer {
       <article class="card reveal reveal-delay-2">
         <div class="img">
           <img src="photos/event-bham-prime.jpg" alt="Is Bham in its prime? crowd photo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
-          <span class="badge" contenteditable="true" data-persist="card-3-badge">Feature</span>
+          <span class="badge" data-persist="card-3-badge">Feature</span>
         </div>
         <div class="meta">
-          <h3 contenteditable="true" data-persist="card-3-title">Is Bham in its prime?</h3>
-          <p  contenteditable="true" data-persist="card-3-body">A look at the city’s nightlife, culture and momentum this fall.</p>
-          <a class="more" href="#" contenteditable="true" data-persist="card-3-cta">Read photo essay</a>
+          <h3 data-persist="card-3-title">Is Bham in its prime?</h3>
+          <p  data-persist="card-3-body">A look at the city’s nightlife, culture and momentum this fall.</p>
+          <a class="more" target="_blank" rel="noopener" href="https://linktr.ee/be_entertainment" data-persist="card-3-cta">All photo galleries</a>
         </div>
       </article>
 
@@ -1240,6 +1248,32 @@ footer {
     </div><!-- /cards -->
   </div><!-- /wrap -->
 </section><!-- /events -->
+
+
+<!-- ══════════════════════════════════════════════════════════
+     WATCH SECTION — YouTube videos
+     EDIT: to change a video, replace the ID after /embed/ (the part after youtu.be/)
+     ══════════════════════════════════════════════════════════ -->
+<section class="media reveal" id="watch">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Watch</span>
+        <h2 class="section-title">Videos</h2>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure class="video">
+        <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/xBo6Tfl5q3g" title="Melted Snow" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+        <figcaption>Melted Snow</figcaption>
+      </figure>
+      <figure class="video">
+        <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/8QxRhUqlB7o" title="Boots, Black Leather — Dollarbird (music video)" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>
+        <figcaption>Boots, Black Leather — Dollarbird (music video)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
 
 <!-- ══════════════════════════════════════════════════════════
@@ -1270,42 +1304,43 @@ footer {
             -->
             <img src="photos/feature-swag.jpg" alt="Does Bellingham have swag? The answer is yes." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
             <!-- EDIT: large issue number watermarked over the photo -->
-            <div class="issue-no" aria-hidden="true">04</div>
+            <div class="issue-no" aria-hidden="true">BE</div>
           </div>
           <!-- EDIT: bottom-left stamp label -->
-          <div class="stamp" contenteditable="true" data-persist="feature-stamp">No. 04 — The print issue</div>
+          <div class="stamp" data-persist="feature-stamp">$WAGMAS — Ava Grace Visuals</div>
           <!-- EDIT: bottom-right price -->
-          <div class="price" contenteditable="true" data-persist="feature-price">$15.00</div>
+          <div class="price">Bellingham</div>
         </div>
       </div>
 
       <!-- Right: editorial copy block -->
       <div class="feature-copy">
         <!-- EDIT: small pink label above headline -->
-        <span class="label" contenteditable="true" data-persist="feature-label">New release</span>
+        <span class="label" data-persist="feature-label">Photo galleries</span>
 
         <!-- EDIT: two-line headline — first span is italic, <em> is upright -->
         <h2>
-          <span contenteditable="true" data-persist="feature-h2-line1">The print issue</span>
-          <em   contenteditable="true" data-persist="feature-h2-line2">No. 04</em>
+          <span data-persist="feature-h2-line1">Does Bellingham have swag?</span>
+          <em   data-persist="feature-h2-line2">The answer is yes.</em>
         </h2>
 
         <!-- EDIT: body copy paragraph -->
-        <p contenteditable="true" data-persist="feature-body">Lorem ipsum dolor sit amet — 108 pages of new photography, interviews with the ghosts of the indie scene, and exclusive artwork. Printed on recycled heavy stock; perfect-bound; first digital edition; no reprints.</p>
+        <p data-persist="feature-body">Every BE night gets documented. Browse full photo sets from our events, shot by Bellingham photographers RJ, Teagz and Deerikenna.</p>
 
         <!-- CTA buttons row -->
         <div class="row">
           <!-- EDIT: primary CTA text -->
-          <button class="pill">Reserve a copy</button>
+          <a class="pill" href="https://lightroom.adobe.com/shares/20c64c702a4b4a12885366ddf4cd4808" target="_blank" rel="noopener" style="text-decoration:none">View $WAGMAS</a>
           <!-- EDIT: secondary link text and href -->
-          <a class="see-all" href="#" style="margin-left:6px">Preview spreads</a>
+          <a class="see-all" href="https://linktr.ee/be_entertainment" target="_blank" rel="noopener" style="margin-left:6px">All galleries</a>
         </div>
 
         <!-- Specs row — EDIT the <strong> values for each stat -->
         <div class="specs">
-          <div><strong>108pp</strong>perfect bound</div>
-          <div><strong>250×340</strong>millimeters</div>
-          <div><strong>Edition</strong>1 of 1,200</div>
+          <div><a href="https://drive.google.com/drive/folders/1a3uWOP5cytULzn-oVDHSdTUQkMNkJ7Nt?usp=sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><strong>On The Floor</strong>shot by Teagz</a></div>
+          <div><a href="https://drive.google.com/drive/folders/1Iay79qAnGwqDGMjtF6GSzI8MgXa5iepC?usp=drive_link" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><strong>Aux Wars</strong>shot by RJ</a></div>
+          <div><a href="https://drive.google.com/drive/folders/1FTDhtCymEFBovvAm_s03TXecU2bKyAVo?usp=sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><strong>Skybox</strong>shot by Deerikenna</a></div>
+          <div><a href="https://drive.google.com/drive/folders/19ZMkqlH0hP656j9NvYh0u_o3zAT3sJmK?usp=drive_link" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><strong>Sub-Zero</strong>shot by Teagz</a></div>
           <!--
             TO ADD ANOTHER SPEC: copy-paste a <div> block:
             <div><strong>Value</strong>label</div>
@@ -1331,17 +1366,17 @@ footer {
 <section class="submit reveal" id="submit">
   <div class="wrap">
     <!-- EDIT: section heading -->
-    <h3 contenteditable="true" data-persist="submit-title">Have something to say?</h3>
+    <h3 data-persist="submit-title">A DJ, artist or performer?</h3>
     <!-- EDIT: body copy -->
-    <p  contenteditable="true" data-persist="submit-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit. We accept rolling submissions in any of the categories below.</p>
+    <p  data-persist="submit-body">We're always looking for new talent for BE nights. Send us a DM on Instagram with your mixes, music or work.</p>
 
     <!-- Filter chips — click to toggle active state -->
     <!-- EDIT: add/remove <button class="chip"> to change categories -->
     <div class="chips" id="chips">
-      <button class="chip">Photography</button>
-      <button class="chip active">Field Notes</button>
-      <button class="chip">Discography</button>
-      <button class="chip">Interview</button>
+      <button class="chip active">DJs</button>
+      <button class="chip">Artists</button>
+      <button class="chip">Performers</button>
+      <button class="chip">Photographers</button>
       <!--
         TO ADD A CHIP:
         <button class="chip">Your Category</button>
@@ -1349,7 +1384,7 @@ footer {
     </div>
 
     <!-- EDIT: CTA link href and label -->
-    <div><a class="submit-link" href="#">Contribute to the archive →</a></div>
+    <div><a class="submit-link" href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener">Message us on Instagram →</a></div>
   </div>
 </section><!-- /submit -->
 
@@ -1390,80 +1425,14 @@ footer {
     </div>
 
     <!-- Inquiry type cards grid -->
-    <div class="inq-grid">
-
-      <!-- ── Card: General ────────────────────────────────── -->
+    <div class="inq-grid" style="grid-template-columns:1fr;max-width:460px;">
+      <!-- EDIT: add an email card here once BE has a contact email -->
       <div class="inq-card">
-        <!-- EDIT: category label (small pink text at top) -->
-        <span class="inq-type">General</span>
-        <!-- EDIT: card heading -->
-        <h4>Hello &amp; Questions</h4>
-        <!-- EDIT: card description -->
-        <p>For general questions, feedback on the zine, or anything that doesn't fit another category. We read every message.</p>
-        <!--
-          EDIT EMAIL: replace both the href value and the link text
-          with your actual email address.
-        -->
-        <a class="inq-email" href="mailto:hello@lorement.com">hello@lorement.com</a>
+        <span class="inq-type">Bookings &amp; questions</span>
+        <h4>DM us on Instagram</h4>
+        <p>Events, venue partnerships, DJ and artist bookings, or anything else — the fastest way to reach us is a message on Instagram.</p>
+        <a class="inq-email" href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener">@be.enterta1nment</a>
       </div>
-
-      <!-- ── Card: Press & Media ───────────────────────────── -->
-      <div class="inq-card">
-        <!-- EDIT: category label -->
-        <span class="inq-type">Press &amp; Media</span>
-        <!-- EDIT: card heading -->
-        <h4>Press Inquiries</h4>
-        <!-- EDIT: card description -->
-        <p>Review copies, editorial features, interview requests, and media kit. Please include your publication and deadline.</p>
-        <!--
-          EDIT EMAIL: replace with your press/media contact address.
-        -->
-        <a class="inq-email" href="mailto:press@lorement.com">press@lorement.com</a>
-      </div>
-
-      <!-- ── Card: Bookings ────────────────────────────────── -->
-      <div class="inq-card">
-        <!-- EDIT: category label -->
-        <span class="inq-type">Bookings</span>
-        <!-- EDIT: card heading -->
-        <h4>Events &amp; Bookings</h4>
-        <!-- EDIT: card description -->
-        <p>Event partnerships, venue inquiries, DJ and artist bookings, and collaborative programming proposals.</p>
-        <!--
-          EDIT EMAIL: replace with your bookings contact address.
-        -->
-        <a class="inq-email" href="mailto:bookings@lorement.com">bookings@lorement.com</a>
-      </div>
-
-      <!-- ── Card: Partnerships ───────────────────────────── -->
-      <div class="inq-card">
-        <!-- EDIT: category label -->
-        <span class="inq-type">Partnerships</span>
-        <!-- EDIT: card heading -->
-        <h4>Brand &amp; Collab</h4>
-        <!-- EDIT: card description -->
-        <p>Sponsorship opportunities, brand partnerships, advertising in the print issue, and creative collaborations.</p>
-        <!--
-          EDIT EMAIL: replace with your partnerships contact address.
-        -->
-        <a class="inq-email" href="mailto:partners@lorement.com">partners@lorement.com</a>
-      </div>
-
-      <!--
-        TO ADD ANOTHER INQUIRY CARD, copy-paste this block
-        and update all the EDIT values:
-
-        <div class="inq-card">
-          <span class="inq-type">Category Label</span>
-          <h4>Card Heading</h4>
-          <p>Short description of what this inbox handles.</p>
-          <a class="inq-email" href="mailto:you@yourdomain.com">you@yourdomain.com</a>
-        </div>
-
-        Also update .inq-grid in CSS:
-          grid-template-columns: repeat(5, 1fr);  ← for 5 cards
-      -->
-
     </div><!-- /inq-grid -->
 
 
@@ -1486,16 +1455,16 @@ footer {
     <div class="brand">
       <span class="dot" aria-hidden="true"></span>
       <!-- EDIT: footer brand name -->
-      <span contenteditable="true" data-persist="footer-brand">LOREM ENT.</span>
+      <span data-persist="footer-brand">BE ENTERTAINMENT</span>
     </div>
 
     <!-- Right: footer navigation links -->
     <!-- EDIT: add/remove <a> tags; update href and text -->
     <div class="footer-links">
-      <a href="#">Privacy</a>
-      <a href="#">Contact</a>
-      <a href="#">Submissions</a>
-      <a href="#">About</a>
+      <a href="https://www.instagram.com/be.enterta1nment/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://linktr.ee/be_entertainment" target="_blank" rel="noopener">Linktree</a>
+      <a href="https://youtu.be/xBo6Tfl5q3g" target="_blank" rel="noopener">YouTube</a>
+      <a href="#inquiries">Contact</a>
       <!--
         TO ADD A FOOTER LINK:
         <a href="/your-page">Label</a>
